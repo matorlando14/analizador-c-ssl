@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Compilar y testear TP1–TP4
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias
+        run: sudo apt-get update && sudo apt-get install -y gcc make flex bison
+
+      - name: Compilar y correr tests (TP1–TP4)
+        run: |
+          for i in 1 2 3 4; do
+            echo "::group::TP$i"
+            (cd "TP$i" && make all && bash tests/run_testsuite.sh "bin/tp$i")
+            echo "::endgroup::"
+          done
