@@ -1,0 +1,34 @@
+# Hidden files
+.*
+!.gitignore
+!/.github/
+!/.github/**
+!/.clang-format
+
+# Build outputs
+obj/
+bin/
+.deps/
+*.o
+*.d
+*.d.timestamp
+*.exe
+*.out
+*.so
+*.a
+
+# Generated Flex / Bison files
+lex.yy.c
+*.lex.yy.c
+*.tab.c
+*.tab.h
+*.output
+
+# Generated test outputs (keep input/ and expected/)
+TP*/tests/output/test_*.txt
+
+# OS / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
